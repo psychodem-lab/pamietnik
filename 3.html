@@ -7,15 +7,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Pamiętnik</title>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Georgia&family=Inter:wght@400;500;600;700&display=swap');
+
         :root { 
-            --p-color: #1e293b;
-            --s-color: #3b82f6; 
-            --bg: #f1f5f9; 
-            --accent: #10b981; 
-            --journal-color: #8b5cf6; 
-            --danger: #ef4444;
-            --surface: #ffffff;
-            --border: #e2e8f0;
+            --bg: #FDFBF7; 
+            --p-color: #4E3B32;
+            --text-muted: #7A6960;
+            --s-color: #699863; 
+            --accent: #F1DED1; 
+            --journal-color: #D9C5D3; 
+            --danger: #C88282;
+            --surface: #F5EEF3; 
+            --border: transparent;
+            --card-radius: 28px;
+            --btn-radius: 16px;
         }
         
         * { box-sizing: border-box;
@@ -26,8 +31,14 @@
             background: var(--bg); 
             color: var(--p-color); 
             margin: 0; 
-            padding: 10px; 
-            line-height: 1.5;
+            padding: 16px; 
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .card-title, .header h1 {
+            font-family: 'Georgia', serif;
+            font-weight: normal;
+            color: var(--p-color);
         }
         
         .container { 
@@ -37,26 +48,28 @@
         }
         
         .header { 
-            text-align: center;
-            margin-bottom: 20px; 
-            padding: 15px;
-            background: var(--surface);
-            border-radius: 16px;
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            text-align: left;
+            margin-bottom: 24px; 
+            padding: 24px;
+            background: transparent;
+            border-radius: var(--card-radius);
         }
         
-        .header h1 { margin: 0;
-            font-size: 1.5rem; }
+        .header h1 { 
+            margin: 0;
+            font-size: 2.8rem; 
+            letter-spacing: -0.5px;
+        }
 
         .toolbar { 
             display: flex;
             flex-direction: column; 
-            gap: 15px; 
-            margin-bottom: 20px; 
-            padding: 20px; 
-            background: var(--surface); 
-            border-radius: 16px; 
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            gap: 16px; 
+            margin-bottom: 24px; 
+            padding: 24px; 
+            background: var(--accent); 
+            border-radius: var(--card-radius); 
+            box-shadow: none;
         }
         
         .toolbar-row {
@@ -67,255 +80,246 @@
 
         .btn-group {
             display: flex;
-            gap: 10px;
+            flex-direction: column;
+            gap: 12px;
             width: 100%;
         }
 
-        .btn-group .btn {
-            flex: 1;
-            justify-content: center;
-        }
-        
         .tabs { 
             display: flex;
-            gap: 8px; 
-            margin-bottom: 20px; 
-            background: var(--surface); 
-            padding: 8px; 
-            border-radius: 12px; 
+            gap: 12px; 
+            margin-bottom: 24px; 
+            background: transparent; 
+            padding: 4px; 
             overflow-x: auto;
             white-space: nowrap;
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
             scrollbar-width: none; 
         }
-        .tabs::-webkit-scrollbar { display: none;
-        } 
+        .tabs::-webkit-scrollbar { display: none; } 
         
         .tab { 
             flex: 0 0 auto;
-            padding: 12px 20px; 
+            padding: 14px 28px; 
             cursor: pointer; 
             border: none; 
-            background: transparent; 
+            background: var(--surface); 
+            font-family: 'Inter', sans-serif;
             font-weight: 600; 
-            font-size: 0.95rem;
-            border-radius: 8px; 
-            transition: 0.2s; 
-            color: #64748b;
+            font-size: 1rem;
+            border-radius: 30px; 
+            transition: 0.3s ease; 
+            color: var(--text-muted);
         }
         .tab.active { 
-            background: var(--bg);
-            color: var(--s-color); 
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05); 
+            background: var(--accent);
+            color: var(--p-color); 
         }
         
-        .content-section { display: none;
-        }
-        .content-section.active { display: block; animation: fadeIn 0.3s ease;
-        }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px);
-        } to { opacity: 1; transform: translateY(0); } }
+        .content-section { display: none; }
+        .content-section.active { display: block; animation: fadeIn 0.4s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
         .card-list {
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 20px;
         }
 
         .card {
             background: var(--surface);
-            border-radius: 12px;
-            padding: 15px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-            border: 1px solid var(--border);
+            border-radius: var(--card-radius);
+            padding: 24px;
+            box-shadow: none;
+            border: none;
+            position: relative;
+            overflow: hidden;
         }
 
         .card-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            margin-bottom: 10px;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 10px;
+            margin-bottom: 16px;
         }
 
         .card-title {
-            font-weight: 700;
-            font-size: 1.1rem;
-            margin: 0 0 5px 0;
-            color: var(--p-color);
+            font-size: 1.6rem;
+            margin: 0 0 4px 0;
         }
 
         .card-subtitle {
-            font-size: 0.85rem;
-            color: #64748b;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 500;
         }
 
         .card-body {
-            font-size: 0.95rem;
-            margin-bottom: 15px;
-            color: #475569;
+            font-size: 1rem;
+            margin-bottom: 24px;
+            color: var(--p-color);
         }
 
         .card-actions {
             display: flex;
-            justify-content: flex-end;
-            gap: 10px;
-            border-top: 1px solid var(--border);
-            padding-top: 10px;
+            flex-direction: row;
+            justify-content: stretch;
+            gap: 12px;
+            padding-top: 16px;
+        }
+        
+        .card-actions .btn {
+            flex: 1;
+            justify-content: center;
         }
 
         .btn { 
-            padding: 12px 20px;
+            padding: 16px 24px;
             border: none; 
-            border-radius: 8px; 
+            border-radius: var(--btn-radius); 
             cursor: pointer; 
-            font-size: 0.95rem; 
+            font-size: 1rem; 
+            font-family: 'Inter', sans-serif;
             font-weight: 600; 
             display: inline-flex; 
             align-items: center; 
+            justify-content: center;
             gap: 8px; 
-            transition: opacity 0.2s;
+            transition: opacity 0.2s, transform 0.1s;
         }
-        .btn:active { opacity: 0.8;
-        }
-        .btn-primary { background: var(--s-color); color: white;
-        }
-        .btn-success { background: var(--accent); color: white;
-        }
-        .btn-journal { background: var(--journal-color); color: white;
-        }
-        .btn-danger { background: var(--danger); color: white;
-        }
+        .btn:active { transform: scale(0.98); opacity: 0.9; }
+        .btn-primary { background: var(--s-color); color: #FFF; }
+        .btn-success { background: var(--p-color); color: #FDFBF7; }
+        .btn-journal { background: var(--journal-color); color: var(--p-color); }
+        .btn-danger { background: var(--danger); color: #FFF; }
         
-        .btn-block { width: 100%;
-            justify-content: center; margin-bottom: 15px; padding: 15px; font-size: 1.05rem;}
+        .btn-block { width: 100%; margin-bottom: 24px; padding: 18px; font-size: 1.1rem; border-radius: 20px;}
 
         .modal { 
             display: none;
             position: fixed; 
             z-index: 1000; 
             inset: 0; 
-            background: rgba(15, 23, 42, 0.6); 
-            backdrop-filter: blur(4px); 
-            padding: 10px;
+            background: rgba(78, 59, 50, 0.4); 
+            backdrop-filter: blur(8px); 
+            padding: 16px;
         }
         .modal-content { 
-            background: var(--surface);
+            background: var(--bg);
             margin: auto; 
-            padding: 20px; 
+            padding: 32px 24px; 
             width: 100%; 
             max-width: 600px; 
-            border-radius: 16px; 
-            max-height: 95vh; 
+            border-radius: var(--card-radius); 
+            max-height: 90vh; 
             overflow-y: auto; 
             position: relative;
             top: 50%;
             transform: translateY(-50%);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
         }
         
         .form-grid { 
             display: grid;
             grid-template-columns: 1fr;
-            gap: 15px;
+            gap: 20px;
         }
         
         label { 
             display: block;
-            font-size: 0.85rem; 
+            font-size: 0.9rem; 
             font-weight: 600; 
-            margin-bottom: 6px; 
-            color: #475569; 
+            margin-bottom: 8px; 
+            color: var(--p-color); 
         }
         input, select, textarea { 
             width: 100%;
-            padding: 12px; 
-            border: 1px solid #cbd5e1; 
-            border-radius: 8px; 
+            padding: 16px; 
+            border: none; 
+            border-radius: 16px; 
             font-size: 1rem;
+            font-family: 'Inter', sans-serif;
             box-sizing: border-box;
-            background: var(--bg);
+            background: var(--surface);
             color: var(--p-color);
         }
         input:focus, select:focus, textarea:focus {
             outline: none;
-            border-color: var(--s-color);
-            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+            box-shadow: 0 0 0 2px var(--s-color);
         }
-        textarea { min-height: 120px; resize: vertical;
-        }
+        textarea { min-height: 140px; resize: vertical; }
 
         .badge { 
-            padding: 4px 10px;
-            border-radius: 12px; 
-            font-size: 0.75rem; 
-            font-weight: 700; 
-            text-transform: uppercase; 
-            display: inline-block;
-        }
-        .mood-neutral { background: #e2e8f0;
-            color: #475569;}
-        .mood-dobry { background: #dcfce7; color: #166534;
-        }
-        .mood-smutny { background: #fee2e2; color: #991b1b;
-        }
-        .tag { 
-            background: #e0f2fe;
-            color: #0369a1; 
-            padding: 4px 8px; 
-            border-radius: 6px; 
+            padding: 6px 14px;
+            border-radius: 20px; 
             font-size: 0.8rem; 
-            margin-right: 5px; 
-            margin-bottom: 5px;
+            font-weight: 600; 
+            text-transform: uppercase; 
+            letter-spacing: 0.5px;
             display: inline-block;
         }
-
-        @media (min-width: 768px) {
-            body { padding: 20px;
-            }
-            .toolbar { flex-direction: row; align-items: flex-end;
-            justify-content: space-between;}
-            .toolbar-row { flex: 1;
-            }
-            .btn-group { width: auto;
-            }
-            .form-grid { grid-template-columns: repeat(2, 1fr);
-            }
-            .full-w { grid-column: span 2;
-            }
-            .header h1 { font-size: 2rem;
-            }
-            .card-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-            }
+        .mood-neutral { background: #EADEE6; color: var(--p-color);}
+        .mood-dobry { background: #D5E5D1; color: #3A5A35; }
+        .mood-smutny { background: #F1DED1; color: #8A4E4E; }
+        
+        .tag { 
+            background: var(--bg);
+            color: var(--text-muted); 
+            padding: 6px 12px; 
+            border-radius: 12px; 
+            font-size: 0.85rem; 
+            font-weight: 500;
+            margin-right: 8px; 
+            margin-bottom: 8px;
+            display: inline-block;
+            border: 1px solid rgba(0,0,0,0.05);
         }
-        /* Style dla trybu nocnego */
+
+        /* Tryb nocny dostosowany do pasteli */
         body.dark-mode {
-            --p-color: #f1f5f9;
-            --s-color: #60a5fa;
-            --bg: #0f172a;
-            --surface: #1e293b;
-            --border: #334155;
+            --bg: #2C2623;
+            --p-color: #FDFBF7;
+            --text-muted: #B5A8A0;
+            --s-color: #82A97D;
+            --accent: #5C4336;
+            --surface: #3F352E;
+            --journal-color: #685762;
+            --danger: #A55F5F;
         }
 
-        /* Styl dla przycisku przełączania */
         .dark-mode-toggle {
             position: fixed;
-            bottom: 20px;
-            right: 20px;
-            width: 50px;
-            height: 50px;
+            bottom: 24px;
+            right: 24px;
+            width: 56px;
+            height: 56px;
             border-radius: 50%;
             background: var(--s-color);
             color: white;
             border: none;
             cursor: pointer;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
             z-index: 1001;
             font-size: 1.5rem;
             display: flex;
             align-items: center;
             justify-content: center;
+            transition: transform 0.2s;
+        }
+        .dark-mode-toggle:active {
+            transform: scale(0.9);
+        }
+
+        @media (min-width: 768px) {
+            body { padding: 32px; }
+            .toolbar { flex-direction: row; align-items: flex-end; justify-content: space-between;}
+            .toolbar-row { flex: 1; }
+            .btn-group { flex-direction: row; width: auto; }
+            .form-grid { grid-template-columns: repeat(2, 1fr); }
+            .full-w { grid-column: span 2; }
+            .header h1 { font-size: 3.5rem; }
+            .card-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); }
+            .card-actions { justify-content: flex-end; }
+            .card-actions .btn { flex: 0 1 auto; }
         }
     </style>
 </head>
@@ -323,31 +327,29 @@
 <button class="dark-mode-toggle" onclick="toggleDarkMode()" title="Przełącz tryb">🌓</button>
 <div class="container">
     <div class="header">
-        <h1>🔐 Pamiętnik</h1>
+        <h1>Today</h1>
     </div>
 
     <div class="toolbar">
         <div class="toolbar-row">
             <label>Plik bazy danych</label>
-            <button class="btn btn-primary btn-block" onclick="openLocalFile()">📂 Otwórz plik</button>
+            <button class="btn btn-primary" onclick="openLocalFile()">📂 Otwórz plik</button>
             <input type="file" id="fileInputFallback" style="display: none;">
         </div>
-   
         <div class="toolbar-row">
             <label>Hasło Szyfrowania</label>
-            <input type="password" id="masterPassword" placeholder="Twoje tajne hasło dla plików .bin">
+            <input type="password" id="masterPassword" placeholder="Twoje tajne hasło">
         </div>
         <div class="btn-group">
             <button class="btn btn-primary" onclick="saveLocalFile(false)">💾 Zapisz JSON</button>
             <button class="btn btn-success" onclick="saveLocalFile(true)">🔒 Zapisz BIN</button>
         </div>
-  
-   </div>
+    </div>
 
     <div class="tabs">
-        <button class="tab active" onclick="switchTab('events')">  📅  </button>
-        <button class="tab" onclick="switchTab('health')">  🩺  </button>
-        <button class="tab" onclick="switchTab('journal')">  📖  </button>
+        <button class="tab active" onclick="switchTab('events')">Wydarzenia</button>
+        <button class="tab" onclick="switchTab('health')">Zdrowie</button>
+        <button class="tab" onclick="switchTab('journal')">Pamiętnik</button>
     </div>
 
     <div id="events-sec" class="content-section active">
@@ -357,25 +359,6 @@
 
     <div id="health-sec" class="content-section">
         <button class="btn btn-success btn-block" onclick="openModal('health')">+ Nowy Wpis Medyczny</button>
-        
-        <div class="toolbar" style="margin-bottom: 20px; padding: 15px;">
-            <div class="toolbar-row">
-                <label>Szukaj osoby</label>
-                <input type="text" id="searchHealthPerson" placeholder="Wpisz imię..." onkeyup="renderHealth()">
-            </div>
-            <div class="toolbar-row">
-                <label>Szukaj daty</label>
-                <input type="date" id="searchHealthDate" onchange="renderHealth()">
-            </div>
-            <div class="toolbar-row">
-                <label>Sortowanie daty</label>
-                <select id="sortHealthDate" onchange="renderHealth()">
-                    <option value="desc">Najnowsze wpisy</option>
-                    <option value="asc">Najstarsze wpisy</option>
-                </select>
-            </div>
-        </div>
-
         <div id="healthTable" class="card-list"></div>
     </div>
 
@@ -387,13 +370,11 @@
 
 <div id="modal" class="modal">
     <div class="modal-content">
-        <h2 id="modalTitle" style="margin-top:0;
-            border-bottom: 2px solid var(--bg); padding-bottom: 10px;">Edytuj</h2>
+        <h2 id="modalTitle" style="margin-top:0; margin-bottom: 24px;">Edytuj</h2>
         <div id="modalFields" class="form-grid"></div>
-        <div style="margin-top: 25px;
-            display: flex; gap: 10px; border-top: 1px solid var(--bg); padding-top: 15px;">
+        <div style="margin-top: 32px; display: flex; gap: 12px;">
             <button class="btn btn-danger" style="flex: 1;" onclick="closeModal()">Anuluj</button>
-            <button class="btn btn-success" style="flex: 2;" onclick="saveData()">Zapisz</button>
+            <button class="btn btn-primary" style="flex: 2;" onclick="saveData()">Zapisz</button>
         </div>
     </div>
 </div>
@@ -433,9 +414,8 @@
     let db = { events: [], health: [], journal: [] };
     let currentMode = '';
     let currentEditId = null;
-    let fileHandle = null; // Przechowuje uchwyt do pliku
+    let fileHandle = null;
 
-    // System wczytywania plików oparty o File System Access API
     async function openLocalFile() {
         if ('showOpenFilePicker' in window) {
             try {
@@ -452,7 +432,6 @@
                 if (err.name !== 'AbortError') console.error("Anulowano lub błąd:", err);
             }
         } else {
-            // Zapasowe rozwiązanie dla starszych przeglądarek / iOS
             document.getElementById('fileInputFallback').click();
         }
     }
@@ -485,11 +464,11 @@
         else reader.readAsText(file);
     }
 
-    // System zapisu wykorzystujący nadpisywanie pliku API (lub fallback na pobieranie)
     async function saveLocalFile(encrypt) {
         const dataStr = JSON.stringify(db);
         let finalBlob;
         let ext = encrypt ? '.bin' : '.json';
+
         if (!encrypt) {
             finalBlob = new Blob([dataStr], {type:'application/json'});
         } else {
@@ -499,6 +478,7 @@
             const iv = crypto.getRandomValues(new Uint8Array(12));
             const key = await deriveKey(pass, salt);
             const encrypted = await crypto.subtle.encrypt({name:"AES-GCM", iv}, key, new TextEncoder().encode(dataStr));
+            
             const res = new Uint8Array(salt.length + iv.length + encrypted.byteLength);
             res.set(salt, 0);
             res.set(iv, 16); 
@@ -524,7 +504,6 @@
             } catch (e) {
                 if (e.name !== 'AbortError') {
                     console.error("Błąd zapisu File System API:", e);
-                    // Jeżeli brak uprawnień - fallback do pobrania
                     downloadBlob(finalBlob, `baza${ext}`);
                 }
             }
@@ -549,46 +528,24 @@
                         <h3 class="card-title">${item.title}</h3>
                         <div class="card-subtitle">${item.category || 'Brak kategorii'}</div>
                     </div>
-                    <span class="badge" style="background: #e2e8f0">${item.priority}</span>
+                    <span class="badge" style="background: var(--bg); border: 1px solid rgba(0,0,0,0.05)">${item.priority}</span>
                 </div>
                 <div class="card-body">
-                    <strong>📅 Data:</strong> ${item.date?.replace('T', ' ') || 'Brak'}<br>
-                    ${item.description ? `<div style="margin-top:8px">${item.description}</div>` : ''}
+                    <strong>Data:</strong> ${item.date?.replace('T', ' ') || 'Brak'}<br>
+                    ${item.description ? `<div style="margin-top:12px; color: var(--text-muted);">${item.description}</div>` : ''}
                 </div>
                 <div class="card-actions">
-                    <button class="btn btn-primary" onclick="openModal('event','${item.id}')">✏️ Edytuj</button>
-                    <button class="btn btn-danger" onclick="deleteItem('events','${item.id}')">🗑️ Usuń</button>
+                    <button class="btn btn-primary" onclick="openModal('event','${item.id}')">Edytuj</button>
+                    <button class="btn btn-danger" onclick="deleteItem('events','${item.id}')">Usuń</button>
                 </div>
             </div>`;
         });
-        document.getElementById('eventsTable').innerHTML = h || '<div style="text-align:center; padding: 20px; color:#64748b;">Brak wydarzeń.</div>';
+        document.getElementById('eventsTable').innerHTML = h || '<div style="text-align:center; padding: 40px; color:var(--text-muted);">Brak wydarzeń.</div>';
     }
 
-    // Zaktualizowana funkcja renderHealth z filtrowaniem i sortowaniem
     function renderHealth() {
         let h = '';
-        
-        // Pobieranie kryteriów wyszukiwania i sortowania
-        const searchPerson = document.getElementById('searchHealthPerson')?.value.toLowerCase() || '';
-        const searchDate = document.getElementById('searchHealthDate')?.value || '';
-        const sortOrder = document.getElementById('sortHealthDate')?.value || 'desc';
-
-        // 1. Kopiowanie bazy i filtrowanie
-        let filteredHealth = db.health.filter(item => {
-            const personMatch = (item.family_member_id || 'Ja').toLowerCase().includes(searchPerson);
-            const dateMatch = searchDate === '' || (item.date && item.date.startsWith(searchDate));
-            return personMatch && dateMatch;
-        });
-
-        // 2. Sortowanie
-        filteredHealth.sort((a, b) => {
-            const dateA = new Date(a.date);
-            const dateB = new Date(b.date);
-            return sortOrder === 'desc' ? dateB - dateA : dateA - dateB;
-        });
-
-        // 3. Renderowanie
-        filteredHealth.forEach(item => {
+        db.health.forEach(item => {
             const symptoms = (item.physical_symptoms || []).map(s => `<span class="tag">${s}</span>`).join('');
             h += `
             <div class="card">
@@ -599,23 +556,23 @@
                     </div>
                 </div>
                 <div class="card-body">
-                    <div style="display: flex; gap: 15px; margin-bottom: 10px; flex-wrap: wrap;">
+                     <div style="display: flex; gap: 15px; margin-bottom: 12px; flex-wrap: wrap; color: var(--text-muted);">
                         <span>🌡️ ${item.temperature || '--'}°C</span>
                         <span>💓 ${item.heart_rate || '--'} bpm</span>
                         <span>🩸 ${item.blood_pressure_systolic || '--'}/${item.blood_pressure_diastolic || '--'}</span>
                         <span>⚖️ ${item.weight || '--'} kg</span>
                     </div>
-                    <div><strong>Stan:</strong> ${item.mental_state || '-'} (Energia: ${item.energy_level || '-'}/10)</div>
-                    ${symptoms ? `<div style="margin-top: 10px;">${symptoms}</div>` : ''}
-                    ${item.notes ? `<div style="margin-top: 10px; font-size: 0.85rem; padding: 10px; background: var(--bg); border-radius: 8px;">${item.notes}</div>` : ''}
+                    <div style="margin-bottom: 12px;"><strong>Stan:</strong> ${item.mental_state || '-'} (Energia: ${item.energy_level || '-'}/10)</div>
+                    ${symptoms ? `<div>${symptoms}</div>` : ''}
+                    ${item.notes ? `<div style="margin-top: 16px; font-size: 0.95rem; padding: 16px; background: var(--bg); border-radius: 16px;">${item.notes}</div>` : ''}
                 </div>
                 <div class="card-actions">
-                    <button class="btn btn-success" onclick="openModal('health','${item.id}')">✏️ Edytuj</button>
-                    <button class="btn btn-danger" onclick="deleteItem('health','${item.id}')">🗑️ Usuń</button>
-                </div>
+                    <button class="btn btn-success" onclick="openModal('health','${item.id}')">Edytuj</button>
+                    <button class="btn btn-danger" onclick="deleteItem('health','${item.id}')">Usuń</button>
+                 </div>
             </div>`;
         });
-        document.getElementById('healthTable').innerHTML = h || '<div style="text-align:center; padding: 20px; color:#64748b;">Brak wpisów medycznych spełniających kryteria.</div>';
+        document.getElementById('healthTable').innerHTML = h || '<div style="text-align:center; padding: 40px; color:var(--text-muted);">Brak wpisów medycznych.</div>';
     }
 
     function renderJournal() {
@@ -632,16 +589,17 @@
                     <span class="badge mood-${item.mood}">${item.mood || 'Brak'}</span>
                 </div>
                 <div class="card-body">
-                    <div style="margin-bottom: 10px;">${item.content?.replace(/\n/g, '<br>') || ''}</div>
+                    <div style="margin-bottom: 16px; line-height: 1.8;">${item.content?.replace(/
+/g, '<br>') || ''}</div>
                     <div>${tags}</div>
                 </div>
                 <div class="card-actions">
-                    <button class="btn btn-journal" onclick="openModal('journal','${item.id}')">✏️ Edytuj</button>
-                    <button class="btn btn-danger" onclick="deleteItem('journal','${item.id}')">🗑️ Usuń</button>
+                     <button class="btn btn-journal" onclick="openModal('journal','${item.id}')">Edytuj</button>
+                    <button class="btn btn-danger" onclick="deleteItem('journal','${item.id}')">Usuń</button>
                 </div>
             </div>`;
         });
-        document.getElementById('journalTable').innerHTML = h || '<div style="text-align:center; padding: 20px; color:#64748b;">Brak wpisów w pamiętniku.</div>';
+        document.getElementById('journalTable').innerHTML = h || '<div style="text-align:center; padding: 40px; color:var(--text-muted);">Brak wpisów w pamiętniku.</div>';
     }
 
     function openModal(mode, id = null) {
@@ -679,7 +637,7 @@
         let item = currentEditId 
             ? db[modeKey].find(x => x.id === currentEditId) 
             : { id: crypto.randomUUID().substring(0, 8), created_date: new Date().toISOString() };
-
+        
         schema.forEach(f => {
             const input = document.getElementById(`val_${f.key}`);
             if (f.type === 'array') {
@@ -690,7 +648,7 @@
                 item[f.key] = input.value;
             }
         });
-
+        
         if (!currentEditId) {
             db[modeKey].push(item);
         }
@@ -704,6 +662,7 @@
         closeModal();
         renderAll();
     }
+
 
     function switchTab(t) {
         document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
@@ -719,8 +678,7 @@
         }
     }
 
-    function closeModal() { document.getElementById('modal').style.display = 'none';
-    }
+    function closeModal() { document.getElementById('modal').style.display = 'none'; }
 
     async function deriveKey(pass, salt) {
         const enc = new TextEncoder();
@@ -764,6 +722,7 @@
             document.body.classList.add('dark-mode');
         }
     })();
+
 </script>
 </body>
 </html>
