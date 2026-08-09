@@ -8,14 +8,14 @@
     <title>Pamiętnik</title>
     <style>
         :root { 
-            --p-color: #1e293b;
-            --s-color: #3b82f6; 
+            --p-color: #1e293bd5;
+            --s-color: #9f9cefd6; 
             --bg: #f1f5f9; 
-            --accent: #10b981; 
-            --journal-color: #8b5cf6; 
-            --danger: #ef4444;
-            --surface: #ffffff;
-            --border: #e2e8f0;
+            --accent: #87ac9fd1; 
+            --journal-color: #3e8a8bd6;
+            --danger: #f16262d6;
+            --surface: #ffffff5a;
+            --border: transparent;
         }
         
         * { box-sizing: border-box;
@@ -270,7 +270,7 @@
 /* Style dla trybu nocnego */
 body.dark-mode {
     --p-color: #f8fafc;        /* Główny tekst (bardzo jasny szary/biały) */
-    --s-color: #60a5fa;        /* Akcent niebieski */
+    --s-color: #60a5fa85;        /* Akcent niebieski */
     --bg: #0f172a;             /* Tło strony */
     --surface: #1e293b;        /* Tło kart / paneli */
     --border: #334155;         /* Kolor ramek */
@@ -356,7 +356,7 @@ body.dark-mode .tab.active {
 <button class="dark-mode-toggle" onclick="toggleDarkMode()" title="Przełącz tryb">🌓</button>
 <div class="container">
     <div class="header">
-        <h1>🔐 Pamiętnik</h1>
+        <h1> Pamiętnik </h1>
     </div>
 
     <div class="toolbar">
@@ -370,7 +370,7 @@ body.dark-mode .tab.active {
             <input type="password" id="masterPassword" placeholder="Twoje tajne hasło dla plików .bin">
         </div>
         <div class="btn-group">
-            <button class="btn btn-primary" onclick="saveLocalFile(false)">💾 Zapisz JSON</button>
+            <button class="btn btn-success" onclick="saveLocalFile(false)">💾 Zapisz JSON</button>
             <button class="btn btn-success" onclick="saveLocalFile(true)">🔒 Zapisz BIN</button>
         </div>
     </div>
@@ -382,12 +382,12 @@ body.dark-mode .tab.active {
     </div>
 
     <div id="events-sec" class="content-section active">
-        <button class="btn btn-primary btn-block" onclick="openModal('event')">+ Dodaj Wydarzenie</button>
+        <button class="btn btn-journal btn-block" onclick="openModal('event')">+ Dodaj Wydarzenie</button>
         <div id="eventsTable" class="card-list"></div>
     </div>
 
     <div id="health-sec" class="content-section">
-        <button class="btn btn-success btn-block" onclick="openModal('health')">+ Nowy Wpis Medyczny</button>
+        <button class="btn btn-journal btn-block" onclick="openModal('health')">+ Nowy Wpis Medyczny</button>
         <div id="healthTable" class="card-list"></div>
     </div>
 
