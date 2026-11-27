@@ -4,8 +4,8 @@
   "description": "Zaszyfrowany system zarządzania życiem i zdrowiem",
   "start_url": "index.html",
   "display": "standalone",
-  "background_color": "#f1f5f9",
-  "theme_color": "#3b82f6",
+  "background_color": "#2C1810",
+  "theme_color": "#2C1810",
   "icons": [
     {
       "src": "https://img.icons8.com/dotty/80/journal.png",
