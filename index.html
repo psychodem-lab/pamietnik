@@ -120,6 +120,12 @@
         .tab .ic{width:17px;height:17px}
         .tab.active{color:var(--ink);border-color:var(--accent)}
 
+        @media(max-width:768px){
+            .tab{padding:12px 2px;min-height:48px}
+            .tab .ic{width:24px;height:24px}
+            .tab{font-size:0}
+        }
+
         .section-head{display:flex;align-items:baseline;gap:10px;margin:20px 4px 12px}
         .section-head h3{margin:0;font-family:var(--font-serif);font-size:18px;font-weight:650;letter-spacing:-.01em}
         .count{font-size:13px;color:var(--ink-faint)}
@@ -337,7 +343,7 @@
             <button class="btn-text" style="color:var(--accent)" onclick="confirmOpenFile()">Wybierz plik</button>
         </div>
         <div class="sheet-body">
-            <label>Hasło</label>
+            <label>Hasło (tylko do plików .bin)</label>
             <input type="password" id="openFilePassword" placeholder="Hasło" autocomplete="current-password">
         </div>
     </div>
@@ -928,6 +934,20 @@
             document.body.classList.add('dark-mode');
         }
         syncThemeIcon();
+        let _tsX=0,_tsY=0;
+        document.addEventListener('touchstart', e => { _tsX=e.changedTouches[0].clientX; _tsY=e.changedTouches[0].clientY; }, {passive:true});
+        document.addEventListener('touchend', e => {
+            const teX=e.changedTouches[0].clientX, teY=e.changedTouches[0].clientY;
+            const dx=teX-_tsX, dy=teY-_tsY;
+            if (Math.abs(dx)<60 || Math.abs(dy)>Math.abs(dx)) return;
+            const active=document.querySelector('.tab.active');
+            const id=active?active.id.replace('tab-',''):'events';
+            const order=['events','health','journal','anniversary'];
+            const idx=order.indexOf(id);
+            if (idx===-1) return;
+            if (dx<0 && idx<order.length-1) switchTab(order[idx+1], null);
+            else if (dx>0 && idx>0) switchTab(order[idx-1], null);
+        }, {passive:true});
         renderAll();
     })();
 </script>
