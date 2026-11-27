@@ -578,8 +578,12 @@
         if (!encrypt) {
             finalBlob = new Blob([dataStr], {type:'application/json'});
         } else {
-            const pass = document.getElementById('masterPassword').value;
-            if (!pass) return alert("Wpisz hasło do zaszyfrowania bazy!");
+            let pass = document.getElementById('masterPassword').value;
+            if (!pass) {
+                pass = prompt("Wpisz hasło do zaszyfrowania bazy:");
+                if (!pass) return;
+                document.getElementById('masterPassword').value = pass;
+            }
             const salt = crypto.getRandomValues(new Uint8Array(16));
             const iv = crypto.getRandomValues(new Uint8Array(12));
             const key = await deriveKey(pass, salt);
@@ -611,10 +615,12 @@
             } catch (e) {
                 if (e.name !== 'AbortError') {
                     console.error("Błąd zapisu File System API:", e);
+                    alert("Błąd zapisu: " + (e && e.message ? e.message : e));
                     downloadBlob(finalBlob, `baza${ext}`);
                 }
             }
         } else {
+            alert("Przeglądarka nie obsługuje wyboru miejsca zapisu (showSaveFilePicker). Plik zostanie pobrany.");
             downloadBlob(finalBlob, `baza${ext}`);
         }
     }
