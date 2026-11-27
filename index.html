@@ -92,6 +92,7 @@
         .pass-wrap{flex:1;display:flex;align-items:center;gap:6px;background:var(--paper-soft);border:1px solid transparent;border-radius:var(--r-sm);padding:2px 4px 2px 12px;min-width:0}
         .pass-wrap:focus-within{background:var(--surface);border-color:var(--accent)}
         .pass-wrap input{border:0;background:transparent;padding:9px 0;font-size:14.5px;flex:1;min-width:0;color:inherit;font-family:var(--font-sans)}
+        .pass-wrap input::selection{background:var(--paper-soft);color:inherit}
         .pass-wrap input:focus{outline:none}
         .eye{border:0;background:transparent;padding:7px;border-radius:7px;color:var(--ink-soft);cursor:pointer;display:grid;place-items:center}
         .eye .ic{width:16px;height:16px}
@@ -143,6 +144,9 @@
         .subhead{font-size:12.5px;font-weight:650;color:var(--ink-soft);margin:16px 0 10px}
         .subhead .n{color:var(--ink-faint);font-weight:500}
         @media(min-width:900px){.subhead{margin-left:-28px}}
+
+        .family-selector{display:flex;gap:8px;flex-wrap:wrap;margin:8px 4px 4px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+        .family-selector .chip.active{background:var(--accent);color:#fff;border-color:transparent}
 
         .entry-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 18px;box-shadow:var(--shadow);transition:box-shadow .15s ease}
         @media(hover:hover){.entry-card:hover{box-shadow:0 2px 4px rgba(34,31,26,.06),0 16px 30px -18px rgba(34,31,26,.3)}}
@@ -243,6 +247,15 @@
                 <p class="brand-sub" id="dbStatus"><span class="dot" id="dbDot"></span><span id="dbName">Brak otwartej bazy</span></p>
             </div>
         </div>
+        <button class="icon-btn" onclick="openOpenFileModal()" title="Otwórz bazę" aria-label="Otwórz bazę" style="background:var(--ink);color:var(--paper);border-color:transparent">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6.5A1.5 1.5 0 0 1 5 5h4.4a1.5 1.5 0 0 1 1.2.6l1 1.4H19a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z"/></svg>
+        </button>
+        <button class="icon-btn" onclick="saveLocalFile(false)" title="Zapisz JSON" aria-label="Zapisz JSON">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 18.5h15"/></svg>
+        </button>
+        <button class="icon-btn" onclick="saveLocalFile(true)" title="Zapisz zaszyfrowane" aria-label="Zapisz zaszyfrowane">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        </button>
         <button class="icon-btn" id="themeToggle" onclick="toggleDarkMode()" title="Jasny / ciemny motyw" aria-label="Przełącz motyw">
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
         </button>
@@ -250,41 +263,9 @@
 </header>
 
 <div class="container">
-    <div class="intro">
-        <h2>Witaj z powrotem</h2>
-    </div>
 
-    <div class="panel-label">Baza danych</div>
-    <div class="db-panel">
-        <div class="db-row">
-            <span class="db-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6.5A1.5 1.5 0 0 1 5 5h4.4a1.5 1.5 0 0 1 1.2.6l1 1.4H19a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z"/></svg></span>
-            <div class="db-main">
-                <div class="db-title">Plik bazy</div>
-                <div class="db-sub" id="fileLabel">Nie wybrano pliku</div>
-            </div>
-            <button class="btn btn-outline btn-sm" onclick="openLocalFile()">Otwórz</button>
-            <input type="file" id="fileInputFallback" style="display:none">
-        </div>
-        <div class="db-row">
-            <span class="db-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="14.5" r="3.5"/><path d="M10.5 12 18 4.5"/><path d="M15.5 7 18 9.5M18.5 6l2 2"/></svg></span>
-            <div class="pass-wrap">
-                <input type="password" id="masterPassword" placeholder="Hasło (tylko do plików .bin)" autocomplete="current-password">
-                <button class="eye" id="eyeBtn" onclick="togglePass()" title="Pokaż / ukryj hasło" aria-label="Pokaż hasło">
-                    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.7"/></svg>
-                </button>
-            </div>
-        </div>
-        <div class="db-actions">
-            <button class="btn btn-outline" onclick="saveLocalFile(false)">
-                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 18.5h15"/></svg>
-                Zapisz JSON
-            </button>
-            <button class="btn btn-primary" onclick="saveLocalFile(true)">
-                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-                Zapisz zaszyfrowane
-            </button>
-        </div>
-    </div>
+    <input type="file" id="fileInputFallback" style="display:none">
+    <input type="password" id="masterPassword" style="display:none">
 
     <nav class="tabs" role="tablist">
         <button class="tab active" id="tab-events" onclick="switchTab('events',this)">
@@ -299,21 +280,25 @@
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5c2-1 4.5-1.2 6.5 0v13c-2-1.2-4.5-1-6.5 0z"/><path d="M20 5.5c-2-1-4.5-1.2-6.5 0v13c2-1.2 4.5-1 6.5 0z"/></svg>
             Dziennik
         </button>
+        <button class="tab" id="tab-anniversary" onclick="switchTab('anniversary',this)">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>
+            Rocznice
+        </button>
     </nav>
 
     <div id="events-sec" class="content-section active">
         <div class="section-head"><h3>Wydarzenia</h3><span class="count">(<span id="cnt-events">0</span>)</span><span class="spacer"></span><button class="btn btn-primary btn-sm" onclick="openModal('event')">
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
             Dodaj</button></div>
-        <p class="section-meta">Nadchodzące u góry, przeszłe na dole.</p>
         <div id="eventsTable" class="entry-list"></div>
     </div>
     <div id="health-sec" class="content-section">
-        <div class="section-head"><h3>Zdrowie</h3><span class="count">(<span id="cnt-health">0</span>)</span><span class="spacer"></span><button class="btn btn-outline btn-sm" id="sort-health" onclick="toggleSort('health')">
+        <div class="section-head"><h3>Zdrowie <span id="familyLabel" style="font-weight:400;font-size:12px;color:var(--ink-faint);margin-left:8px">(Ja)</span></h3><span class="count">(<span id="cnt-health">0</span>)</span><span class="spacer"></span><button class="btn btn-outline btn-sm" id="sort-health" onclick="toggleSort('health')">
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4.5v13M4.5 14l3.5 3.5L11.5 14"/><path d="M16 19.5v-13M19.5 10l-3.5-3.5L12.5 10"/></svg>
             Najnowsze</button><button class="btn btn-primary btn-sm" onclick="openModal('health')">
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
             Dodaj</button></div>
+        <div class="family-selector" id="familySelector"></div>
         <div id="healthTable" class="entry-list"></div>
     </div>
     <div id="journal-sec" class="content-section">
@@ -323,6 +308,14 @@
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
             Dodaj</button></div>
         <div id="journalTable" class="entry-list"></div>
+    </div>
+    <div id="anniversary-sec" class="content-section">
+        <div class="section-head"><h3>Rocznice</h3><span class="count">(<span id="cnt-anniversary">0</span>)</span><span class="spacer"></span><button class="btn btn-primary btn-sm" onclick="openModal('anniversary')">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+            Dodaj</button></div>
+        <p class="section-meta">Wydarzenia cykliczne (urodziny, rocznice ślubu itp.)</p>
+        <div id="upcomingAnniversaries" class="entry-list" style="margin-bottom:16px"></div>
+        <div id="anniversaryTable" class="entry-list"></div>
     </div>
 </div>
 
@@ -335,6 +328,20 @@
             <button class="btn-text" style="color:var(--accent)" onclick="saveData()">Gotowe</button>
         </div>
         <div class="sheet-body"><div id="modalFields" class="form-grid"></div></div>
+    </div>
+</div>
+<div id="openFileModal" class="modal" onclick="if(event.target===this)closeOpenFileModal()">
+    <div class="sheet" role="dialog" aria-modal="true">
+        <div class="grabber"></div>
+        <div class="sheet-head">
+            <button class="btn-text" onclick="closeOpenFileModal()">Anuluj</button>
+            <h2>Otwórz bazę</h2>
+            <button class="btn-text" style="color:var(--accent)" onclick="confirmOpenFile()">Wybierz plik</button>
+        </div>
+        <div class="sheet-body">
+            <label>Hasło (tylko do plików .bin)</label>
+            <input type="password" id="openFilePassword" placeholder="Hasło" autocomplete="current-password">
+        </div>
     </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -362,7 +369,7 @@
             { key: 'description', label: 'Szczegóły', type: 'textarea', full: true }
         ],
         health: [
-            { key: 'family_member_id', label: 'Osoba (opcjonalnie)', type: 'text' },
+            { key: 'family_member_id', label: 'Osoba', type: 'select', options: ['Ja'] },
             { key: 'date', label: 'Data i Godzina', type: 'datetime-local' },
             { key: 'temperature', label: 'Temperatura (°C)', type: 'number', step: '0.1' },
             { key: 'heart_rate', label: 'Tętno', type: 'number' },
@@ -380,15 +387,47 @@
             { key: 'mood', label: 'Nastrój', type: 'select', options: ['dobry', 'neutralny', 'smutny', 'niepokój'] },
             { key: 'tags', label: 'Tagi (po przecinku)', type: 'array', full: true },
             { key: 'content', label: 'Treść przemyśleń', type: 'textarea', full: true }
+        ],
+        anniversary: [
+            { key: 'title', label: 'Tytuł / Imię', type: 'text', full: true },
+            { key: 'date', label: 'Data (oryginalna)', type: 'date' },
+            { key: 'type', label: 'Typ', type: 'select', options: ['Urodziny', 'Rocznica ślubu', 'Inne'] },
+            { key: 'reminder_days', label: 'Przypomnienie (dni przed)', type: 'number' },
+            { key: 'description', label: 'Szczegóły', type: 'textarea', full: true }
         ]
     };
 
-    let db = { events: [], health: [], journal: [] };
+    let db = { events: [], health: [], journal: [], anniversaries: [] };
     let currentMode = '';
     let currentEditId = null;
     let fileHandle = null;
     let currentFileName = '';
     let sortOrder = { health: localStorage.getItem('sort-health') || 'desc', journal: localStorage.getItem('sort-journal') || 'desc' };
+    let selectedFamilyMember = 'Ja';
+    let familyMembers = ['Ja'];
+
+    function updateFamilyMembers() {
+        const found = new Set(['Ja']);
+        (db.health || []).forEach(h => { if (h.family_member_id) found.add(h.family_member_id); });
+        familyMembers = Array.from(found);
+        renderFamilySelector();
+    }
+
+    function renderFamilySelector() {
+        const container = document.getElementById('familySelector');
+        if (!container) return;
+        container.innerHTML = familyMembers.map(m =>
+            `<button class="chip ${m === selectedFamilyMember ? 'active' : ''}" onclick="setFamilyMember('${esc(m)}')">${esc(m)}</button>`
+        ).join('');
+    }
+
+    function setFamilyMember(name) {
+        selectedFamilyMember = name;
+        const lbl = document.getElementById('familyLabel');
+        if (lbl) lbl.textContent = `(${name})`;
+        renderFamilySelector();
+        renderAll();
+    }
 
     function toggleSort(key){
         sortOrder[key] = sortOrder[key] === 'desc' ? 'asc' : 'desc';
@@ -439,9 +478,10 @@
     }
     function setDbStatus(name){
         currentFileName = name || '';
-        document.getElementById('dbName').textContent = name ? name : 'Brak otwartej bazy';
-        document.getElementById('fileLabel').textContent = name ? name : 'Nie wybrano pliku';
-        document.getElementById('dbDot').classList.toggle('on', !!name);
+        const dn = document.getElementById('dbName');
+        if (dn) dn.textContent = name ? name : 'Brak otwartej bazy';
+        const dd = document.getElementById('dbDot');
+        if (dd) dd.classList.toggle('on', !!name);
     }
     function togglePass(){
         const i = document.getElementById('masterPassword');
@@ -460,6 +500,20 @@
         if(!btn) return;
         const dark = document.body.classList.contains('dark-mode');
         btn.innerHTML = dark ? ICONS.sun : ICONS.moon;
+    }
+
+    function openOpenFileModal(){
+        const inp = document.getElementById('openFilePassword');
+        if (inp) inp.value = '';
+        document.getElementById('openFileModal').classList.add('open');
+    }
+    function closeOpenFileModal(){ document.getElementById('openFileModal').classList.remove('open'); }
+    async function confirmOpenFile(){
+        const mp = document.getElementById('masterPassword');
+        const op = document.getElementById('openFilePassword');
+        if (mp && op) mp.value = op.value;
+        closeOpenFileModal();
+        await openLocalFile();
     }
 
     async function openLocalFile() {
@@ -504,8 +558,10 @@
                 if (!db.journal) db.journal = [];
                 if (!db.health) db.health = [];
                 if (!db.events) db.events = [];
+                if (!db.anniversaries) db.anniversaries = [];
                 try{ if(!fileHandle && file.name) fileHandle = { name: file.name }; }catch(_){}
                 setDbStatus(file.name || 'baza');
+                updateFamilyMembers();
                 renderAll();
                 toast("Wczytano bazę ✓");
             } catch (err) { alert("Błąd wczytywania: " + err.message); }
@@ -568,18 +624,21 @@
         renderEvents();
         renderHealth();
         renderJournal();
+        renderAnniversaries();
         document.getElementById('cnt-events').textContent = db.events.length;
         document.getElementById('cnt-health').textContent = db.health.length;
         document.getElementById('cnt-journal').textContent = db.journal.length;
+        document.getElementById('cnt-anniversary').textContent = db.anniversaries.length;
     }
 
     function emptyState(icon, text){
         return `<div class="empty"><div class="ic" style="width:30px;height:30px;margin:0 auto 12px">${icon}</div><div>${esc(text)}</div></div>`;
     }
 
+    function modeForKind(kind){ return kind==='events'?'event':(kind==='anniversaries'?'anniversary':kind); }
     function actions(kind, id){
         return `<div class="entry-foot">
-            <button class="icon-btn ghost" onclick="openModal('${kind==='events'?'event':kind}','${id}')" aria-label="Edytuj" title="Edytuj">${ICONS.pencil}</button>
+            <button class="icon-btn ghost" onclick="openModal('${modeForKind(kind)}','${id}')" aria-label="Edytuj" title="Edytuj">${ICONS.pencil}</button>
             <button class="icon-btn ghost danger" onclick="deleteItem('${kind}','${id}')" aria-label="Usuń" title="Usuń">${ICONS.trash}</button>
         </div>`;
     }
@@ -625,7 +684,7 @@
     }
 
     function renderHealth() {
-        const list = ordered(db.health, 'health');
+        const list = ordered(db.health.filter(h => h.family_member_id === selectedFamilyMember), 'health');
         let h = '', lastM = '';
         list.forEach((item) => {
             const symptoms = (item.physical_symptoms || []).map(s => `<span class="chip">${esc(s)}</span>`).join('');
@@ -685,11 +744,74 @@
         document.getElementById('journalTable').innerHTML = h || emptyState(ICONS.book,'Brak wpisów. Napisz coś dla siebie.');
     }
 
+    function nextOccurrence(ds){
+        const d = new Date(ds);
+        if(isNaN(d)) return null;
+        const now = new Date();
+        const thisYear = new Date(now.getFullYear(), d.getMonth(), d.getDate());
+        if (thisYear < new Date(now.getFullYear(), now.getMonth(), now.getDate())) {
+            return new Date(now.getFullYear()+1, d.getMonth(), d.getDate());
+        }
+        return thisYear;
+    }
+    function renderAnniversaries() {
+        const list = (db.anniversaries || []).slice();
+        // upcoming 2
+        const upcoming = list.map(item => {
+            const next = nextOccurrence(item.date);
+            return { item, next };
+        }).filter(x => x.next).sort((a,b)=>a.next-b.next).slice(0,2);
+        const upHtml = upcoming.map(({item,next}) => {
+            const days = Math.round((next - new Date(new Date().setHours(0,0,0,0))) / 864e5);
+            const years = next.getFullYear() - new Date(item.date).getFullYear();
+            return `<div class="entry"><article class="entry-card">
+                <div class="entry-top">
+                    <div>
+                        <h3 class="entry-title">${esc(item.title)}</h3>
+                        <p class="entry-meta">${esc(item.type || 'Rocznica')} · ${esc(fmtDT(next))} · ${years} ${years===1?'rok':'lat'}</p>
+                    </div>
+                    <span class="entry-when ${days<=7?'is-soon':''}">${days===0?'dziś':(days===1?'jutro':`za ${days} dni`)}</span>
+                </div>
+                ${item.description ? `<p class="entry-body">${esc(item.description)}</p>` : ''}
+                ${actions('anniversaries', item.id)}
+            </article></div>`;
+        }).join('');
+        document.getElementById('upcomingAnniversaries').innerHTML = upcoming.length ? `<div class="subhead">Przypomnienia (2 najbliższe)</div>` + upHtml : '';
+
+        let h = '', lastM = '';
+        const sorted = list.map(item => ({item, next: nextOccurrence(item.date)})).sort((a,b)=>a.next-b.next);
+        sorted.forEach(({item,next}) => {
+            const r = relTime(next.toISOString());
+            const m = monthLabel(next.toISOString());
+            if(m !== lastM){ h += `<div class="month-divider">${esc(m)}</div>`; lastM = m; }
+            const years = next.getFullYear() - new Date(item.date).getFullYear();
+            h += `
+            <div class="entry">
+            <article class="entry-card">
+                <div class="entry-top">
+                    <div>
+                        <h3 class="entry-title">${esc(item.title)}</h3>
+                        <p class="entry-meta">${esc(item.type || 'Rocznica')} · ${esc(fmtDT(next))} · ${years} ${years===1?'rok':'lat'}</p>
+                    </div>
+                    <span class="entry-when">${esc(r.t)}</span>
+                </div>
+                ${item.description ? `<p class="entry-body">${esc(item.description)}</p>` : `<p class="entry-body muted">Brak opisu</p>`}
+                ${actions('anniversaries', item.id)}
+            </article>
+            </div>`;
+        });
+        document.getElementById('anniversaryTable').innerHTML = h || emptyState(ICONS.calendar,'Brak rocznic. Dodaj pierwszą.');
+    }
+
     function openModal(mode, id = null) {
         currentMode = mode;
         currentEditId = id;
-        const schema = SCHEMAS[mode];
-        const data = id ? db[mode === 'event' ? 'events' : mode].find(x => x.id === id) : {};
+        let schema = [...SCHEMAS[mode]];
+        if (mode === 'health') {
+            const f = schema.find(s => s.key === 'family_member_id');
+            if (f) f.options = familyMembers.slice();
+        }
+        const data = id ? db[mode === 'event' ? 'events' : (mode === 'anniversary' ? 'anniversaries' : mode)].find(x => x.id === id) : {};
 
         let fieldsHtml = '';
         schema.forEach(f => {
@@ -714,7 +836,7 @@
     }
 
     function saveData() {
-        const modeKey = currentMode === 'event' ? 'events' : currentMode;
+        const modeKey = currentMode === 'event' ? 'events' : (currentMode === 'anniversary' ? 'anniversaries' : currentMode);
         const schema = SCHEMAS[currentMode];
 
         let item = currentEditId
@@ -743,6 +865,7 @@
         }
 
         closeModal();
+        updateFamilyMembers();
         renderAll();
         toast("Zapisano ✓");
     }
@@ -757,6 +880,7 @@
     function deleteItem(key, id) {
         if (confirm("Usunąć ten wpis?")) {
             db[key] = db[key].filter(x => x.id !== id);
+            updateFamilyMembers();
             renderAll();
         }
     }
