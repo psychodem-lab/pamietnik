@@ -601,6 +601,20 @@
         }
 
         if ('showSaveFilePicker' in window) {
+            // Najpierw spróbuj nadpisać w to samo miejsce (jeśli plik był wcześniej otwarty)
+            if (fileHandle && fileHandle.name && fileHandle.name.endsWith(ext)) {
+                try {
+                    const writable = await fileHandle.createWritable();
+                    await writable.write(finalBlob);
+                    await writable.close();
+                    setDbStatus(fileHandle.name || `baza${ext}`);
+                    toast("Zapisano ✓");
+                    return;
+                } catch (e) {
+                    console.error("Błąd nadpisywania w to samo miejsce:", e);
+                    // fallback do pickera poniżej
+                }
+            }
             try {
                 fileHandle = await window.showSaveFilePicker({
                     suggestedName: currentFileName && currentFileName.endsWith(ext) ? currentFileName : `baza${ext}`,
