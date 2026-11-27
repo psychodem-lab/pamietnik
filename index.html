@@ -598,15 +598,13 @@
 
         if ('showSaveFilePicker' in window) {
             try {
-                if (!fileHandle || !fileHandle.name.endsWith(ext)) {
-                    fileHandle = await window.showSaveFilePicker({
-                        suggestedName: currentFileName && currentFileName.endsWith(ext) ? currentFileName : `baza${ext}`,
-                        types: [{
-                            description: 'Baza Danych',
-                            accept: encrypt ? {'application/octet-stream': ['.bin']} : {'application/json': ['.json']}
-                        }]
-                    });
-                }
+                fileHandle = await window.showSaveFilePicker({
+                    suggestedName: currentFileName && currentFileName.endsWith(ext) ? currentFileName : `baza${ext}`,
+                    types: [{
+                        description: 'Baza Danych',
+                        accept: encrypt ? {'application/octet-stream': ['.bin']} : {'application/json': ['.json']}
+                    }]
+                });
                 const writable = await fileHandle.createWritable();
                 await writable.write(finalBlob);
                 await writable.close();
